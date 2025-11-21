@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Wichteln 2025</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+#box { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin:auto; }
+button { padding: 10px 20px; font-size: 18px; margin-top: 20px; cursor: pointer; }
+input { padding: 10px; width: 90%; font-size: 16px; margin-top: 10px; }
+.admin { margin-top: 20px; padding: 5px; width: 70%; }
+</style>
+</head>
+<body>
+<div id="box">
+<h2>Wichteln 2025 🎁</h2>
+
+<p>Gib zuerst deinen Namen ein:</p>
+<input id="meinName" type="text" placeholder="Dein Name">
+
+<button onclick="ziehen()">Wichtel ziehen</button>
+
+<p id="result"></p>
+
+<hr>
+<h4>Admin-Funktion</h4>
+<input id="adminPass" type="password" placeholder="Admin Passwort" class="admin">
+<button onclick="adminReset()">Liste zurücksetzen</button>
+<p id="adminResult"></p>
+</div>
+
+<script>
+let alleNamen = ["Micha","Uta","Fine","Thomas","Dana","Kevin","Jörn","Sigrid"];
+
+function ziehen() {
+
+    if (localStorage.getItem("gezogen")) {
+        document.getElementById("result").innerText =
+            "Du hast bereits gezogen: " + localStorage.getItem("gezogen");
+        return;
+    }
+
+    let userName = document.getElementById("meinName").value.trim();
+
+    if (userName === "") {
+        alert("Bitte gib deinen Namen ein!");
+        return;
+    }
+
+    if (!alleNamen.includes(userName)) {
+        alert("Dieser Name steht nicht auf der Teilnehmerliste!");
+        return;
+    }
+
+    let verfuegbareNamen = alleNamen.filter(n => n !== userName);
+
+    if (verfuegbareNamen.length === 0) {
+        alert("Es sind keine anderen Namen verfügbar!");
+        return;
+    }
+
+    let index = Math.floor(Math.random() * verfuegbareNamen.length);
+    let gezogen = verfuegbareNamen[index];
+
+    localStorage.setItem("gezogen", gezogen);
+    localStorage.setItem("userName", userName);
+
+    document.getElementById("result").innerText =
+        "Du hast gezogen: " + gezogen;
+}
+
+// Admin-Funktion: Zurücksetzen
+function adminReset() {
+    let pass = document.getElementById("adminPass").value;
+    if (pass === "Weihnachten") {
+        localStorage.removeItem("gezogen");
+        localStorage.removeItem("userName");
+        document.getElementById("adminResult").innerText = "Die Liste wurde zurückgesetzt!";
+        document.getElementById("result").innerText = "";
+        document.getElementById("adminPass").value = "";
+    } else {
+        document.getElementById("adminResult").innerText = "Falsches Passwort!";
+    }
+}
+</script>
+</body>
+</html>
